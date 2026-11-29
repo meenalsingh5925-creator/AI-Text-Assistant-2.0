@@ -803,7 +803,7 @@ elif page == "Text Rewriter":
 
 
 elif page == "Text Statistics":
-
+    
     st.markdown("""
     <div style="
         background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
@@ -870,15 +870,15 @@ elif page == "Text Statistics":
 
 
 elif page == "Keyword Extractor":
-
-     st.markdown("""
+    
+    st.markdown("""
     <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
         <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">NLP & TEXT ANALYSIS</div>
         <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">🔑 Keyword Extractor</h1>
         <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Discover important words and identify recurring themes in your content.</p>
     </div>
     """, unsafe_allow_html=True)
-
+    
     import re
     from collections import Counter
 
@@ -891,7 +891,7 @@ elif page == "Keyword Extractor":
     top_n = st.slider("Number of keywords", 5, 20, 10)
 
     if st.button("🔍 Extract Keywords", type="primary", use_container_width=True):
-
+        
         if not text_input.strip():
             st.warning("Please enter some text.")
 
