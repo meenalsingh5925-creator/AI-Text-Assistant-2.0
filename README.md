@@ -82,13 +82,25 @@ Open the local URL provided by Streamlit in your browser.
 
 ## 📂 Project Structure
 
-```text
 AI-Text-Assistant-2.0/
 │
 ├── app.py
 ├── requirements.txt
-└── README.md
-```
+├── README.md
+├── .gitignore
+│
+└── screenshots/
+    ├── home.png
+    ├── text-generator.png
+    ├── sentiment-analyzer.png
+    ├── text-summarizer.png
+    ├── text-rewriter.png
+    ├── text-statistics.png
+    ├── keyword-extractor.png
+    ├── grammar-checker.png
+    ├── ai-email-writer.png
+    ├── text-similarity-checker.png
+    └── about-project.png
 
 ## 🎯 Learning Outcomes
 
