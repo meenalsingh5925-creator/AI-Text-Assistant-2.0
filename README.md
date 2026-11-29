@@ -82,11 +82,15 @@ Open the local URL provided by Streamlit in your browser.
 
 ## 📂 Project Structure
 
+```text
 AI-Text-Assistant-2.0/
 │
 ├── app.py
+│
 ├── requirements.txt
+│
 ├── README.md
+│
 ├── .gitignore
 │
 └── screenshots/
@@ -101,7 +105,22 @@ AI-Text-Assistant-2.0/
     ├── ai-email-writer.png
     ├── text-similarity-checker.png
     └── about-project.png
+```
 
+### 📸 Screenshots
+
+The `screenshots/` folder contains visual previews of the application's Home Dashboard and all 10 features.
+
+- `home.png` – Home Dashboard
+- `text-generator.png` – Text Generator
+- `sentiment-analyzer.png` – Sentiment Analyzer
+- `text-summarizer.png` – Text Summarizer
+- `text-rewriter.png` – Text Rewriter
+- `text-statistics.png` – Text Statistics
+- `keyword-extractor.png` – Keyword Extractor
+- `grammar-checker.png` – Grammar Checker
+- `ai-email-writer.png` – AI Email Writer
+- `text-similarity-checker.png` – Text Similar
 ## 🎯 Learning Outcomes
 
 Through this project, I gained practical experience in:
