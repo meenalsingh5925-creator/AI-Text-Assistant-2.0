@@ -1,1 +1,12 @@
-
+screenshots/
+├── 01-home.png
+├── 02-text-generator.png
+├── 03-sentiment-analyzer.png
+├── 04-text-summarizer.png
+├── 05-text-rewriter.png
+├── 06-text-statistics.png
+├── 07-keyword-extractor.png
+├── 08-grammar-checker.png
+├── 09-ai-email-writer.png
+├── 10-text-similarity-checker.png
+└── 11-about-project.png
