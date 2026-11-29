@@ -215,8 +215,8 @@ if page == "Home":
     # HERO SECTION
     st.markdown("""
     <div style="
-        background: linear-gradient(120deg, #172B55, #244A91, #5142A6);
-        padding: 38px;
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 42px;
         border-radius: 22px;
         border: 1px solid rgba(150,170,255,0.25);
         margin-bottom: 30px;
@@ -227,35 +227,35 @@ if page == "Home":
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 2px;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         ">
             YOUR AI-POWERED WORKSPACE
         </div>
 
         <h1 style="
-        color: white;
-        font-size: 42px;
-        margin: 0;
-        font-weight: 800;
-        letter-spacing: -1px;
+            color: #FFFFFF !important;
+            font-size: 42px !important;
+            margin: 0 !important;
+            font-weight: 800 !important;
+            letter-spacing: -1px;
+            line-height: 1.2;
         ">
-        Write Smarter with AI.
+            Write Smarter with AI.
         </h1>
-        
+
         <p style="
-        color: #D8E2FF;
-        font-size: 16px;
-        margin-top: 12px;
-        max-width: 650px;
-        line-height: 1.7;
+            color: #D8E2FF !important;
+            font-size: 16px;
+            margin-top: 16px;
+            max-width: 650px;
+            line-height: 1.7;
         ">
-        Your Ideas. Powered by Intelligence.
-        Generate content, analyze sentiment, summarize information
-        and rewrite text — all in one intelligent workspace.
+            Your Ideas. Powered by Intelligence.<br>
+            Generate content, analyze sentiment, summarize information
+            and rewrite text — all in one intelligent workspace.
         </p>
-        
-        </div>
-        """, unsafe_allow_html=True)
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("## Explore AI Tools")
     st.markdown(
