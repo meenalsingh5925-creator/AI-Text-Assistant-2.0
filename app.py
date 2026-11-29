@@ -226,35 +226,16 @@ if page == "Home":
         margin-bottom: 30px;
         box-shadow: 0 12px 35px rgba(30,60,150,0.22);
     ">
-        <div style="
-            color: #AFC5FF;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 16px;
-        ">
+        <div style="color:#AFC5FF;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:16px;">
             YOUR AI-POWERED WORKSPACE
         </div>
-        <h1 style="
-            color: #FFFFFF !important;
-            font-size: 42px !important;
-            margin: 0 !important;
-            font-weight: 800 !important;
-            letter-spacing: -1px;
-            line-height: 1.2;
-        ">
+        <h1 style="color:#FFFFFF !important;font-size:42px !important;margin:0 !important;font-weight:800 !important;letter-spacing:-1px;line-height:1.2;">
             Write Smarter with AI.
         </h1>
-        <p style="
-            color: #D8E2FF !important;
-            font-size: 16px;
-            margin-top: 16px;
-            max-width: 650px;
-            line-height: 1.7;
-        ">
+        <p style="color:#D8E2FF !important;font-size:16px;margin-top:16px;max-width:650px;line-height:1.7;">
             Your Ideas. Powered by Intelligence.<br>
-            Generate content, analyze sentiment, summarize information
-            and rewrite text — all in one intelligent workspace.
+            Generate, analyze, summarize, rewrite and improve your text
+            with one intelligent writing workspace.
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -263,111 +244,166 @@ if page == "Home":
     st.markdown("## Explore AI Tools")
 
     st.markdown("""
-    <p style="color:#91A4C5; font-size:14px;">
-        Everything you need to create and transform text with AI.
+    <p style="color:#91A4C5;font-size:14px;">
+        Explore all the tools available in your AI Text Assistant.
     </p>
     """, unsafe_allow_html=True)
 
     st.write("")
 
-    # ===== FIRST ROW =====
+    # ===== ROW 1 =====
     col1, col2 = st.columns(2, gap="large")
 
     with col1:
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:32px; margin-bottom:14px;">✍️</div>
+            <div style="font-size:32px;margin-bottom:14px;">✍️</div>
             <h3>AI Text Generator</h3>
-            <p>Create engaging content, creative ideas and paragraphs using AI-powered text generation.</p>
-            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
-                AI CONTENT GENERATION
-            </div>
+            <p>Create engaging content, creative ideas and paragraphs using GPT-2 text generation.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">AI CONTENT GENERATION</div>
         </div>
         """, unsafe_allow_html=True)
 
-        st.button(
-            "Open Text Generator →",
-            key="home_generator",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Text Generator",)
-        )
+        st.button("Open Text Generator →", key="home_generator", use_container_width=True, on_click=navigate_to, args=("Text Generator",))
 
     with col2:
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:32px; margin-bottom:14px;">🧠</div>
+            <div style="font-size:32px;margin-bottom:14px;">🧠</div>
             <h3>Sentiment Analyzer</h3>
-            <p>Discover whether your text expresses positive or negative sentiment using AI.</p>
-            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
-                NLP & TEXT ANALYSIS
-            </div>
+            <p>Analyze text and identify positive, negative or neutral emotional tone.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">NLP & SENTIMENT ANALYSIS</div>
         </div>
         """, unsafe_allow_html=True)
 
-        st.button(
-            "Open Sentiment Analyzer →",
-            key="home_sentiment",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Sentiment Analyzer",)
-        )
+        st.button("Open Sentiment Analyzer →", key="home_sentiment", use_container_width=True, on_click=navigate_to, args=("Sentiment Analyzer",))
 
     st.write("")
 
-    # ===== SECOND ROW =====
-    col3, col4 = st.columns(2, gap="large")
+    # ===== ROW 2 =====
+    col1, col2 = st.columns(2, gap="large")
 
-    with col3:
+    with col1:
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:32px; margin-bottom:14px;">📄</div>
+            <div style="font-size:32px;margin-bottom:14px;">📄</div>
             <h3>AI Text Summarizer</h3>
             <p>Convert lengthy information into concise, meaningful and easy-to-read summaries.</p>
-            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
-                INTELLIGENT SUMMARIZATION
-            </div>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">INTELLIGENT SUMMARIZATION</div>
         </div>
         """, unsafe_allow_html=True)
 
-        st.button(
-            "Open Text Summarizer →",
-            key="home_summarizer",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Text Summarizer",)
-        )
+        st.button("Open Text Summarizer →", key="home_summarizer", use_container_width=True, on_click=navigate_to, args=("Text Summarizer",))
 
-    with col4:
+    with col2:
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:32px; margin-bottom:14px;">✨</div>
+            <div style="font-size:32px;margin-bottom:14px;">✨</div>
             <h3>AI Text Rewriter</h3>
             <p>Improve your writing with clearer wording while preserving its original meaning.</p>
-            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
-                AI WRITING ENHANCEMENT
-            </div>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">AI WRITING ENHANCEMENT</div>
         </div>
         """, unsafe_allow_html=True)
 
-        st.button(
-            "Open Text Rewriter →",
-            key="home_rewriter",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Text Rewriter",)
-        )
+        st.button("Open Text Rewriter →", key="home_rewriter", use_container_width=True, on_click=navigate_to, args=("Text Rewriter",))
+
+    st.write("")
+
+    # ===== ROW 3 =====
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">📊</div>
+            <h3>Text Statistics</h3>
+            <p>Explore word counts, character counts, sentence counts and reading time.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">TEXT ANALYTICS</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Open Text Statistics →", key="home_statistics", use_container_width=True, on_click=navigate_to, args=("Text Statistics",))
+
+    with col2:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">🔑</div>
+            <h3>Keyword Extractor</h3>
+            <p>Identify frequently used and important keywords from your content.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">KEYWORD ANALYSIS</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Open Keyword Extractor →", key="home_keywords", use_container_width=True, on_click=navigate_to, args=("Keyword Extractor",))
+
+    st.write("")
+
+    # ===== ROW 4 =====
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">📝</div>
+            <h3>Grammar Checker</h3>
+            <p>Detect common writing mistakes and improve basic grammar and formatting.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">WRITING IMPROVEMENT</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Open Grammar Checker →", key="home_grammar", use_container_width=True, on_click=navigate_to, args=("Grammar Checker",))
+
+    with col2:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">📧</div>
+            <h3>AI Email Writer</h3>
+            <p>Prepare structured and professional emails for different communication needs.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">SMART COMMUNICATION</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Open AI Email Writer →", key="home_email", use_container_width=True, on_click=navigate_to, args=("AI Email Writer",))
+
+    st.write("")
+
+    # ===== ROW 5 =====
+    col1, col2 = st.columns(2, gap="large")
+
+    with col1:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">🔍</div>
+            <h3>Text Similarity Checker</h3>
+            <p>Compare two texts and measure their lexical similarity.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">COMPARATIVE TEXT ANALYSIS</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Open Similarity Checker →", key="home_similarity", use_container_width=True, on_click=navigate_to, args=("Text Similarity Checker",))
+
+    with col2:
+        st.markdown("""
+        <div class="ai-card">
+            <div style="font-size:32px;margin-bottom:14px;">🤖</div>
+            <h3>About Project</h3>
+            <p>Learn about the technologies, AI models and development behind this project.</p>
+            <div style="color:#83A7FF;font-size:12px;font-weight:600;margin-top:18px;">PROJECT OVERVIEW</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.button("Explore Project →", key="home_about", use_container_width=True, on_click=navigate_to, args=("About Project",))
 
     # ===== FOOTER =====
     st.write("")
     st.markdown("---")
 
     st.markdown("""
-    <div style="text-align:center; padding:20px 0 5px 0;">
-        <p style="color:#8192B1; font-size:12px; font-weight:600; letter-spacing:1px;">
+    <div style="text-align:center;padding:20px 0 5px 0;">
+        <p style="color:#8192B1;font-size:12px;font-weight:600;letter-spacing:1px;">
             POWERED BY PYTHON · STREAMLIT · HUGGING FACE
         </p>
-        <p style="color:#647797; font-size:12px;">
+        <p style="color:#647797;font-size:12px;">
             AI Text Assistant | Your Intelligent Writing Workspace
         </p>
     </div>
