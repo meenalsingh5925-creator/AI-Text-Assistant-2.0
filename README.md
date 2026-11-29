@@ -20,7 +20,7 @@ The application includes 10 tools:
 |---|---|
 | 📝 Text Generator | Generates text using GPT-2. |
 | 😊 Sentiment Analyzer | Identifies positive, negative, and neutral sentiment using DistilBERT. |
-| 📄 Text Summarizer | Creates concise summaries using DistilBART. |
+| 📄 AI Text Summarizer | Creates concise summaries using DistilBART. |
 | ✍️ Text Rewriter | Helps rewrite and rephrase text. |
 | 📊 Text Statistics | Analyzes word count, character count, sentences, reading time, and more. |
 | 🔑 Keyword Extractor | Extracts frequently occurring keywords from text. |
@@ -97,7 +97,7 @@ AI-Text-Assistant-2.0/
     ├── home.png
     ├── text-generator.png
     ├── sentiment-analyzer.png
-    ├── text-summarizer.png
+    ├── ai-text-summarizer.png
     ├── text-rewriter.png
     ├── text-statistics.png
     ├── keyword-extractor.png
