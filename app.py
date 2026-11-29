@@ -103,13 +103,7 @@ def load_models():
         device=device
     )
 
-    summarizer = pipeline(
-        "summarization",
-        model="sshleifer/distilbart-cnn-12-6",
-        device=device
-    )
-
-    return generator, classifier, summarizer
+    return generator, classifier
 
 # ---------------- SIDEBAR ----------------
 
