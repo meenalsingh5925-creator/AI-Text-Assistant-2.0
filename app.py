@@ -210,8 +210,8 @@ st.sidebar.caption("Powered by Hugging Face Transformers")
 
 # ---------------- HOME PAGE ----------------
 
-    if page == "Home":
-
+if page == "Home":
+    
     # HERO SECTION
     st.markdown("""
     <div style="
