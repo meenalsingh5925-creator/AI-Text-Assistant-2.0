@@ -715,8 +715,8 @@ elif page == "Text Summarizer":
         else:
             with st.spinner("AI is summarizing your text..."):
                 try:
-                   summarizer = load_summarizer()
-
+                    summarizer = load_summarizer()
+                    
                     summary = summarizer(
                         input_text,
                         max_length=130,
@@ -724,12 +724,12 @@ elif page == "Text Summarizer":
                         do_sample=False,
                         truncation=True
                     )
-
+                    
                     st.session_state.summary_result = summary[0]["summary_text"]
-
+                
                 except Exception as e:
                     st.error(f"Summarization failed: {e}")
-
+            
     # ===== SUMMARY RESULT =====
     if "summary_result" in st.session_state:
 
