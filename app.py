@@ -229,7 +229,6 @@ if page == "Home":
         ">
             YOUR AI-POWERED WORKSPACE
         </div>
-
         <h1 style="
             color: #FFFFFF !important;
             font-size: 42px !important;
@@ -240,7 +239,6 @@ if page == "Home":
         ">
             Write Smarter with AI.
         </h1>
-
         <p style="
             color: #D8E2FF !important;
             font-size: 16px;
