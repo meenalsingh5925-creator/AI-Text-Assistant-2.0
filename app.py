@@ -132,7 +132,8 @@ page = st.sidebar.radio(
         "Home",
         "Text Generator",
         "Sentiment Analyzer",
-        "Text Summarizer"
+        "Text Summarizer",
+        "Text Rewriter"
     ],
     key="nav_page"
 )
@@ -189,6 +190,22 @@ if page == "Home":
             args=("Sentiment Analyzer",)
         ):
             pass
+
+   with col3:
+       st.markdown("""
+       <div class="section-card">
+       <h3>📝 AI Text Rewriter</h3>
+       <p>Rewrite your text with improved clarity, flow and wording.</p>
+       </div>
+       """, unsafe_allow_html=True)
+       
+       if st.button(
+           "Open Text Rewriter",
+           use_container_width=True,
+           on_click=navigate_to,
+           args=("Text Rewriter",)
+       ):
+           pass
 
     st.subheader("Technologies Used")
 
@@ -397,4 +414,77 @@ elif page == "Text Summarizer":
             file_name="text_summary.txt",
             mime="text/plain"
         )
+
+
+# ---------------- TEXT REWRITER ----------------
+
+elif page == "Text Rewriter":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>📝 AI Text Rewriter</h1>
+        <p>Rewrite your content with improved wording and clarity.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Enter your text")
+
+    input_text = st.text_area(
+        "Text to rewrite",
+        placeholder="Enter the paragraph or sentence you want to rewrite...",
+        height=200
+    )
+
+    if st.button("✨ Rewrite Text", type="primary"):
+
+        if not input_text.strip():
+            st.warning("Please enter some text first.")
+
+        else:
+            with st.spinner("AI is rewriting your text..."):
+                try:
+                    generator, _, _ = load_models()
+
+                    prompt = (
+                        "Rewrite the following text clearly while "
+                        "preserving its original meaning:\n\n"
+                        + input_text
+                        + "\n\nRewritten version:"
+                    )
+
+                    rewritten = generator(
+                        prompt,
+                        max_new_tokens=100,
+                        num_return_sequences=1,
+                        do_sample=True,
+                        temperature=0.7,
+                        pad_token_id=generator.tokenizer.eos_token_id
+                    )
+
+                    result = rewritten[0]["generated_text"]
+
+                    if result.startswith(prompt):
+                        result = result[len(prompt):].strip()
+
+                    st.session_state.rewritten_result = result
+
+                except Exception as e:
+                    st.error(f"Rewriting failed: {e}")
+
+    if "rewritten_result" in st.session_state:
+        st.markdown("### Rewritten Result")
+
+        st.markdown(
+            f'<div class="section-card">{st.session_state.rewritten_result}</div>',
+            unsafe_allow_html=True
+        )
+
+        st.download_button(
+            "⬇️ Download Rewritten Text",
+            data=st.session_state.rewritten_result,
+            file_name="rewritten_text.txt",
+            mime="text/plain"
+        )
+
+
 
