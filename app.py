@@ -1314,7 +1314,7 @@ elif page == "About Project":
     st.markdown("### Project Links")
 
     st.markdown(
-        "[GitHub Repository](https://github.com/meenalsingh5925-creator/AI-Text-Assistant)"
+        "[GitHub Repository](https://github.com/meenalsingh5925-creator/AI-Text-Assistant-2.0)"
     )
 
     st.markdown(
