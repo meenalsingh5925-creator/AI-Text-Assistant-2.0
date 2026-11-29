@@ -15,75 +15,148 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+
+/* ===== GLOBAL THEME ===== */
+
 .stApp {
-    background: #F4F7FC;
-    color: #17233C;
+    background: linear-gradient(135deg, #080D1A 0%, #0D1426 55%, #111A30 100%);
+    color: #E8EEFF;
+    font-family: 'Inter', sans-serif;
 }
+
+/* Main content width */
 
 .block-container {
+    max-width: 1400px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-    max-width: 1200px;
 }
 
+/* ===== SIDEBAR ===== */
+
 [data-testid="stSidebar"] {
-    background: #101B33;
+    background: linear-gradient(180deg, #080E1C 0%, #111B32 100%);
+    border-right: 1px solid rgba(255,255,255,0.07);
 }
 
 [data-testid="stSidebar"] * {
+    color: #E5ECFF;
+}
+
+/* ===== HEADINGS ===== */
+
+h1, h2, h3 {
+    color: #F4F7FF !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+p, label, .stMarkdown {
+    color: #C4CEE3;
+}
+
+/* ===== INPUTS ===== */
+
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    background: #111C32 !important;
+    color: #F4F7FF !important;
+    border: 1px solid #293B5D !important;
+    border-radius: 12px !important;
+}
+
+.stTextArea textarea:focus,
+.stTextInput input:focus {
+    border: 1px solid #648BFF !important;
+    box-shadow: 0 0 0 2px rgba(79,125,255,0.15) !important;
+}
+
+/* ===== BUTTONS ===== */
+
+.stButton > button {
+    background: linear-gradient(100deg, #3867F5, #7655E8);
     color: white !important;
-}
-
-.hero {
-    background: linear-gradient(120deg, #101B33, #1D3B70, #2563EB);
-    padding: 35px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: white;
-    font-size: 36px;
-}
-
-.hero p {
-    color: #E0EAFE;
-    font-size: 16px;
-}
-
-.section-card {
-    background: white;
-    padding: 24px;
-    border-radius: 15px;
-    border: 1px solid #E2E8F0;
-    margin-bottom: 18px;
-}
-
-div.stButton > button {
-    background: #2563EB;
-    color: white;
-    border-radius: 9px;
     border: none;
-    padding: 10px 22px;
+    border-radius: 10px;
+    padding: 0.65rem 1.3rem;
     font-weight: 600;
+    transition: all 0.25s ease;
 }
 
-div.stButton > button:hover {
-    background: #1D4ED8;
-    color: white;
-    border: none;
+.stButton > button:hover {
+    background: linear-gradient(100deg, #527EFF, #916DFF);
+    box-shadow: 0 5px 20px rgba(75,105,255,0.25);
+    transform: translateY(-2px);
 }
+
+/* ===== CARDS ===== */
+
+.ai-card {
+    background: linear-gradient(145deg, #15213A, #101A2E);
+    border: 1px solid rgba(130,160,220,0.16);
+    border-radius: 18px;
+    padding: 24px;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.ai-card:hover {
+    border-color: rgba(105,140,255,0.65);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(30,70,160,0.18);
+}
+
+.ai-card h3 {
+    color: #FFFFFF !important;
+    margin-bottom: 8px;
+}
+
+.ai-card p {
+    color: #AAB8D3 !important;
+    font-size: 14px;
+}
+
+/* ===== RESULT PANELS ===== */
+
+.result-box {
+    background: #111D33;
+    border: 1px solid #2B4168;
+    border-radius: 14px;
+    padding: 22px;
+    color: #EAF0FF;
+    margin-top: 15px;
+}
+
+/* ===== DIVIDERS ===== */
+
+hr {
+    border-color: rgba(255,255,255,0.09) !important;
+}
+
+/* ===== METRICS ===== */
 
 [data-testid="stMetric"] {
-    background: white;
+    background: #15213A;
+    border: 1px solid rgba(130,160,220,0.15);
     padding: 18px;
-    border-radius: 12px;
-    border: 1px solid #E2E8F0;
+    border-radius: 14px;
 }
+
+/* ===== ALERTS ===== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    visibility: hidden;
+}
+
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------- MODEL LOADING ----------------
 
