@@ -306,7 +306,7 @@ elif page == "Sentiment Analyzer":
         else:
             with st.spinner("Analyzing sentiment..."):
                 try:
-                   _, classifier = load_models()
+                    _, classifier = load_models()
 
                     sentiment = classifier(user_text)[0]
 
@@ -348,7 +348,6 @@ elif page == "Sentiment Analyzer":
             st.error("The model detected a negative sentiment.")
 
         st.caption("Note: The model classifies text as positive or negative; it does not detect every emotion.")
-
 
 # ---------------- TEXT SUMMARIZER ----------------
 
