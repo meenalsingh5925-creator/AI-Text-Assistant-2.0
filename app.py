@@ -177,6 +177,18 @@ def load_models():
     )
 
     return generator, classifier
+    
+@st.cache_resource
+def load_rewriter():
+    device = 0 if torch.cuda.is_available() else -1
+
+    rewriter = pipeline(
+        "text2text-generation",
+        model="google/flan-t5-small",
+        device=device
+    )
+
+    return rewriter
 
 # ---------------- SIDEBAR ----------------
 
@@ -761,7 +773,6 @@ elif page == "Text Rewriter":
     </div>
     """, unsafe_allow_html=True)
 
-    # ===== INPUT SECTION =====
     st.markdown("### Your Original Text")
     st.caption("Enter the sentence or paragraph you want to improve.")
 
@@ -774,44 +785,44 @@ elif page == "Text Rewriter":
 
     st.write("")
 
-    # ===== REWRITE BUTTON =====
     if st.button("✨ Rewrite Text", type="primary", use_container_width=True):
 
         if not input_text.strip():
             st.warning("Please enter some text first.")
 
         else:
-            with st.spinner("GPT-2 is rewriting your text..."):
+            with st.spinner("AI is improving your writing..."):
                 try:
-                    generator, _ = load_models()
+                    rewriter = load_rewriter()
 
                     prompt = (
-                        "Rewrite the following text clearly while "
-                        "preserving its original meaning:\n\n"
+                        "Rewrite the following text in clear, natural "
+                        "and grammatically correct English. "
+                        "Preserve the original meaning. "
+                        "Return only the rewritten text: "
                         + input_text
-                        + "\n\nRewritten version:"
                     )
 
-                    rewritten = generator(
+                    rewritten = rewriter(
                         prompt,
-                        max_new_tokens=100,
+                        max_new_tokens=128,
                         num_return_sequences=1,
-                        do_sample=True,
-                        temperature=0.7,
-                        pad_token_id=generator.tokenizer.eos_token_id
+                        do_sample=False,
+                        num_beams=4,
+                        repetition_penalty=1.2,
+                        truncation=True
                     )
 
-                    result = rewritten[0]["generated_text"]
+                    result = rewritten[0]["generated_text"].strip()
 
-                    if result.startswith(prompt):
-                        result = result[len(prompt):].strip()
-
-                    st.session_state.rewritten_result = result
+                    if result:
+                        st.session_state.rewritten_result = result
+                    else:
+                        st.error("The model returned an empty result.")
 
                 except Exception as e:
                     st.error(f"Rewriting failed: {e}")
 
-    # ===== REWRITTEN RESULT =====
     if "rewritten_result" in st.session_state:
 
         st.write("")
