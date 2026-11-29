@@ -118,6 +118,9 @@ st.sidebar.caption("Your intelligent writing workspace")
 
 st.sidebar.divider()
 
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
+
 page = st.sidebar.radio(
     "NAVIGATION",
     [
@@ -125,12 +128,9 @@ page = st.sidebar.radio(
         "Text Generator",
         "Sentiment Analyzer",
         "Text Summarizer"
-    ]
+    ],
+    key="page"
 )
-
-st.sidebar.divider()
-st.sidebar.caption("Powered by Hugging Face Transformers")
-
 
 # ---------------- HOME PAGE ----------------
 
@@ -158,8 +158,8 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
         if st.button("Open Text Generator", use_container_width=True):
-            st.session_state.page = "Text Generator"
-            st.rerun()
+    st.session_state.page = "Text Generator"
+    st.rerun()
 
     with col2:
         st.markdown("""
