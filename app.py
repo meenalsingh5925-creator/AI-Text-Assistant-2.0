@@ -715,7 +715,7 @@ elif page == "Text Summarizer":
         else:
             with st.spinner("AI is summarizing your text..."):
                 try:
-                    _, _, summarizer = load_models()
+                   summarizer = load_summarizer()
 
                     summary = summarizer(
                         input_text,
