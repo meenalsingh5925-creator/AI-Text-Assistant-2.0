@@ -158,8 +158,8 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
         if st.button("Open Text Generator", use_container_width=True):
-    st.session_state.page = "Text Generator"
-    st.rerun()
+            st.session_state.page = "Text Generator"
+            st.rerun()
 
     with col2:
         st.markdown("""
