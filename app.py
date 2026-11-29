@@ -257,8 +257,7 @@ if page == "Home":
     </div>
     """, unsafe_allow_html=True)
 
-
-    # ===== SECTION HEADING =====
+   # ===== SECTION HEADING =====
     st.markdown("""
     <div style="margin-bottom: 22px;">
         <h2 style="
@@ -277,7 +276,6 @@ if page == "Home":
         </p>
     </div>
     """, unsafe_allow_html=True)
-
 
     # ===== FIRST ROW =====
     col1, col2 = st.columns(2, gap="large")
@@ -341,7 +339,6 @@ if page == "Home":
             on_click=navigate_to,
             args=("Sentiment Analyzer",)
         )
-
 
     # ===== SECOND ROW =====
     st.write("")
@@ -407,7 +404,6 @@ if page == "Home":
             on_click=navigate_to,
             args=("Text Rewriter",)
         )
-
 
     # ===== FOOTER =====
     st.write("")
