@@ -1,96 +1,126 @@
-# 🤖 AI Text Assistant
+# 🤖 AI Text Assistant 2.0
 
-An interactive AI-powered writing application built using **Python, Streamlit, and Hugging Face Transformers**. This project brings together multiple Natural Language Processing (NLP) tools in one platform to help users generate, analyze, summarize, and rewrite text.
+An interactive AI-powered text processing application built using **Python, Streamlit, and Hugging Face Transformers**. This project brings multiple text analysis, generation, and productivity tools together in one user-friendly platform.
 
 ## 🚀 Live Application
 
-**Try the application here:**
+**[Try AI Text Assistant 2.0](https://ai-text-assistant-20-lnunxqwzkjnxegng9gywsr.streamlit.app/)**
 
-https://ai-text-assistant-20-lnunxqwzkjnxegng9gywsr.streamlit.app/
+## 📌 Project Overview
+
+AI Text Assistant 2.0 is designed to simplify everyday writing and text analysis tasks through a collection of intelligent and rule-based tools.
+
+The application combines pre-trained transformer models with Python-based text processing techniques to provide an interactive experience for generating, analyzing, summarizing, and working with text.
 
 ## ✨ Features
 
-### 1. ✍️ AI Text Generator
-- Generates and continues text based on user prompts.
-- Powered by GPT-2.
-- Adjustable text generation length.
-- Download generated content.
+The application includes 10 tools:
 
-### 2. 📊 Sentiment Analyzer
-- Analyzes the emotional polarity of text.
-- Classifies input as Positive or Negative.
-- Displays prediction confidence scores.
-- Powered by DistilBERT.
+| Feature | Description |
+|---|---|
+| 📝 Text Generator | Generates text using GPT-2. |
+| 😊 Sentiment Analyzer | Identifies positive, negative, and neutral sentiment using DistilBERT. |
+| 📄 Text Summarizer | Creates concise summaries using DistilBART. |
+| ✍️ Text Rewriter | Helps rewrite and rephrase text. |
+| 📊 Text Statistics | Analyzes word count, character count, sentences, reading time, and more. |
+| 🔑 Keyword Extractor | Extracts frequently occurring keywords from text. |
+| ✅ Grammar Checker | Checks common grammatical and writing mistakes using rule-based logic. |
+| 📧 AI Email Writer | Creates structured email drafts using predefined templates. |
+| 🔍 Text Similarity Checker | Compares two text inputs using lexical similarity techniques. |
+| ℹ️ About Project | Provides information about the application and its technologies. |
 
-### 3. 📝 AI Text Summarizer
-- Converts lengthy text into concise summaries.
-- Helps extract the main ideas from paragraphs and articles.
-- Powered by DistilBART.
-
-### 4. ✨ AI Text Rewriter
-- Attempts to rewrite text with improved clarity and wording.
-- Preserves the original prompt as the basis for generation.
-- Uses GPT-2 for text generation.
-
-## 🛠️ Tech Stack
+## 🛠️ Technologies Used
 
 - **Programming Language:** Python
-- **Frontend:** Streamlit
+- **Frontend & Deployment:** Streamlit
 - **AI / NLP:** Hugging Face Transformers
-- **Deep Learning:** PyTorch
-- **Models:** GPT-2, DistilBERT, DistilBART
-- **Deployment:** Streamlit Community Cloud
+- **Pre-trained Models:**
+  - GPT-2 – Text Generation
+  - DistilBERT – Sentiment Analysis
+  - DistilBART – Text Summarization
+- **Libraries:** PyTorch, Transformers, Pandas, NumPy, Matplotlib
+- **Text Processing:** Regular Expressions, Collections, Difflib
+
+## 🧠 Key Concepts Applied
+
+- Natural Language Processing (NLP)
+- Large Language Models (LLMs)
+- Pre-trained Transformer Models
+- Sentiment Classification
+- Text Generation and Summarization
+- Text Preprocessing and Analysis
+- Similarity Measurement
+- Interactive Web Application Development
+
+## ⚙️ Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/meenalsingh5925-creator/ai-text-assistant-2.0.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd ai-text-assistant-2.0
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL provided by Streamlit in your browser.
 
 ## 📂 Project Structure
 
 ```text
-AI-Text-Assistant/
+AI-Text-Assistant-2.0/
 │
 ├── app.py
 ├── requirements.txt
 └── README.md
 ```
 
-## ⚙️ Run Locally
+## 🎯 Learning Outcomes
 
-1. Clone the repository:
+Through this project, I gained practical experience in:
 
-```bash
-git clone https://github.com/meenalsingh5925-creator/AI-Text-Assistant.git
-```
+- Working with Hugging Face Transformers and pre-trained NLP models.
+- Understanding how LLMs can be integrated into real-world applications.
+- Building interactive applications using Streamlit.
+- Applying text preprocessing and analysis techniques.
+- Integrating multiple functionalities into a single application.
+- Deploying Python applications for public access.
 
-2. Navigate to the project directory:
+## 🔮 Future Improvements
 
-```bash
-cd AI-Text-Assistant
-```
+- Integrate more advanced language models.
+- Improve grammar correction and text rewriting.
+- Add semantic text similarity using sentence embeddings.
+- Introduce multilingual text processing.
+- Enhance performance and user experience.
 
-3. Install the dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Run the application:
-
-```bash
-streamlit run app.py
-```
-
-## 🎯 Project Objective
-
-The objective of this project is to explore practical applications of Natural Language Processing and transformer-based language models by developing an interactive AI writing assistant.
-
-It demonstrates the integration of pre-trained Hugging Face models into a user-friendly web application.
-
-## 👩‍💻 Developed By
+## 👩‍💻 Author
 
 **Meenal Singh**
 
-Data Science Student | Aspiring AI Engineer
+IIT Madras BS Degree Student | Data Science & Applications | Aspiring AI Engineer
 
-- GitHub: https://github.com/meenalsingh5925-creator
+- **GitHub:** [meenalsingh5925-creator](https://github.com/meenalsingh5925-creator)
+- **LinkedIn:** Connect with me on LinkedIn. (https://www.linkedin.com/in/meenal-singh-b49b643a6?utm_source=share_via&utm_content=profile&utm_meduim=member_android)
+- **Portfolio:** [My Portfolio](https://sites.google.com/view/meenalsingh/home)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project interesting, consider giving it a star!
+
+*Built with Python, AI, and curiosity.*
