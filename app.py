@@ -212,77 +212,148 @@ st.sidebar.caption("Powered by Hugging Face Transformers")
 
 if page == "Home":
 
+    # HERO SECTION
     st.markdown("""
-    <div class="hero">
-        <h1>Welcome to AI Text Assistant 🤖</h1>
-        <p>Your intelligent writing companion for generating,
-        analyzing, summarizing and rewriting text.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55, #244A91, #5142A6);
+        padding: 38px;
+        border-radius: 22px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 30px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.22);
+    ">
+        <div style="
+            color: #AFC5FF;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        ">
+            YOUR AI-POWERED WORKSPACE
+        </div>
+
+        <h1 style="
+            color: white;
+            font-size: 38px;
+            margin: 0;
+            font-weight: 800;
+        ">
+            Create. Analyze. Transform.
+        </h1>
+
+        <p style="
+            color: #D8E2FF;
+            font-size: 16px;
+            margin-top: 12px;
+            max-width: 650px;
+        ">
+            Your intelligent writing assistant to generate content,
+            understand sentiment, summarize information and rewrite text.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.subheader("Explore Your AI Tools")
+    st.markdown("## Explore AI Tools")
+    st.markdown(
+        "<p style='color:#91A4C5;'>Choose a tool to get started with your AI workspace.</p>",
+        unsafe_allow_html=True
+    )
 
-    # First row
+    st.write("")
+
+    # FIRST ROW
     col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("""
-        <div class="section-card">
-            <h3>✍️ AI Text Generator</h3>
-            <p>Generate and continue text using GPT-2.</p>
+        <div class="ai-card">
+            <div style="font-size:30px;">✍️</div>
+            <h3>AI Text Generator</h3>
+            <p>Create creative content, ideas and paragraphs
+            using AI-powered text generation.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Text Generator", use_container_width=True,
-                     on_click=navigate_to, args=("Text Generator",)):
-            pass
+        st.button(
+            "Open Text Generator →",
+            key="home_generator",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Text Generator",)
+        )
 
     with col2:
         st.markdown("""
-        <div class="section-card">
-            <h3>📊 Sentiment Analyzer</h3>
-            <p>Analyze text and identify positive or negative sentiment.</p>
+        <div class="ai-card">
+            <div style="font-size:30px;">🧠</div>
+            <h3>Sentiment Analyzer</h3>
+            <p>Discover whether your text expresses
+            positive or negative sentiment.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Sentiment Analyzer", use_container_width=True,
-                     on_click=navigate_to, args=("Sentiment Analyzer",)):
-            pass
+        st.button(
+            "Open Sentiment Analyzer →",
+            key="home_sentiment",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Sentiment Analyzer",)
+        )
 
-    # Second row
+    st.write("")
+
+    # SECOND ROW
     col3, col4 = st.columns(2)
 
     with col3:
         st.markdown("""
-        <div class="section-card">
-            <h3>📝 AI Text Summarizer</h3>
-            <p>Convert lengthy paragraphs into concise summaries.</p>
+        <div class="ai-card">
+            <div style="font-size:30px;">📄</div>
+            <h3>AI Text Summarizer</h3>
+            <p>Convert lengthy text into concise,
+            meaningful and easy-to-read summaries.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Text Summarizer", use_container_width=True,
-                     on_click=navigate_to, args=("Text Summarizer",)):
-            pass
+        st.button(
+            "Open Text Summarizer →",
+            key="home_summarizer",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Text Summarizer",)
+        )
 
     with col4:
         st.markdown("""
-        <div class="section-card">
-            <h3>✨ AI Text Rewriter</h3>
-            <p>Rewrite content with improved clarity and wording.</p>
+        <div class="ai-card">
+            <div style="font-size:30px;">✨</div>
+            <h3>AI Text Rewriter</h3>
+            <p>Rewrite your content with clearer wording
+            while preserving its original meaning.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Text Rewriter", use_container_width=True,
-                     on_click=navigate_to, args=("Text Rewriter",)):
-            pass
+        st.button(
+            "Open Text Rewriter →",
+            key="home_rewriter",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Text Rewriter",)
+        )
 
-    st.subheader("Technologies Used")
+    st.write("")
+    st.markdown("---")
 
-    tech1, tech2, tech3 = st.columns(3)
-
-    tech1.metric("Language", "Python")
-    tech2.metric("AI Framework", "Transformers")
-    tech3.metric("AI Models", "GPT-2 + DistilBERT + DistilBART")
+    st.markdown("""
+    <div style="text-align:center; padding:15px 0 5px 0;">
+        <p style="color:#8192B1; font-size:13px;">
+            POWERED BY PYTHON · STREAMLIT · HUGGING FACE TRANSFORMERS
+        </p>
+        <p style="color:#647797; font-size:12px;">
+            AI Text Assistant | Your intelligent writing workspace
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ---------------- TEXT GENERATOR ----------------
 
