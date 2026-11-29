@@ -245,7 +245,7 @@ elif page == "Text Generator":
         else:
             with st.spinner("GPT-2 is generating your text..."):
                 try:
-                    generator, _, _ = load_models()
+                    generator, _ = load_models()
 
                     generated = generator(
                         user_text,
@@ -306,7 +306,7 @@ elif page == "Sentiment Analyzer":
         else:
             with st.spinner("Analyzing sentiment..."):
                 try:
-                    _, classifier, _ = load_models()
+                   _, classifier = load_models()
 
                     sentiment = classifier(user_text)[0]
 
@@ -438,7 +438,7 @@ elif page == "Text Rewriter":
         else:
             with st.spinner("AI is rewriting your text..."):
                 try:
-                    generator, _, _ = load_models()
+                    generator, _ = load_models()
 
                     prompt = (
                         "Rewrite the following text clearly while "
