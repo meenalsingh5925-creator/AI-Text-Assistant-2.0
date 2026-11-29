@@ -109,38 +109,38 @@ AI-Text-Assistant-2.0/
 
 ### 📸 Screenshots
 
-### 01. Home
-![Home](screenshot/01%20Home.png)
+### Home
+![Home](screenshot/Home.png)
 
-### 02. Text Generator
-![Text Generator](screenshot/02%20Text%20Generator.png)
+### Text Generator
+![Text Generator](screenshot/Text%20Generator.png)
 
-### 03. Sentiment Analyzer
-![Sentiment Analyzer](screenshot/03%20Sentiment%20Analyzer.png)
+### Sentiment Analyzer
+![Sentiment Analyzer](screenshot/Sentiment%20Analyzer.png)
 
-### 04. Text Summarizer
-![Text Summarizer](screenshot/04%20Text%20Summarizer.png)
+### Text Summarizer
+![Text Summarizer](screenshot/Text%20Summarizer.png)
 
-### 05. Text Rewriter
-![Text Rewriter](screenshot/05%20Text%20Rewriter.png)
+### Text Rewriter
+![Text Rewriter](screenshot/Text%20Rewriter.png)
 
-### 06. Text Statistics
-![Text Statistics](screenshot/06%20Text%20Statistics.png)
+### Text Statistics
+![Text Statistics](screenshot/Text%20Statistics.png)
 
-### 07. Keyword Extractor
-![Keyword Extractor](screenshot/07%20Keyword%20Extractor.png)
+### Keyword Extractor
+![Keyword Extractor](screenshot/Keyword%20Extractor.png)
 
-### 08. Grammar Checker
-![Grammar Checker](screenshot/08%20Grammar%20Checker.png)
+### Grammar Checker
+![Grammar Checker](screenshot/Grammar%20Checker.png)
 
-### 09. AI Email Writer
-![AI Email Writer](screenshot/09%20AI%20Email%20Writer.png)
+### AI Email Writer
+![AI Email Writer](screenshot/AI%20Email%20Writer.png)
 
-### 10. Text Similarity Checker
-![Text Similarity Checker](screenshot/10%20Text%20Similarity%20Checker.png)
+### Text Similarity Checker
+![Text Similarity Checker](screenshot/Text%20Similarity%20Checker.png)
 
-### 11. About Project
-![About Project](screenshot/11%20About%20Project.png)
+### About Project
+![About Project](screenshot/About%20Project.png)
 
 ## 🎯 Learning Outcomes
 
