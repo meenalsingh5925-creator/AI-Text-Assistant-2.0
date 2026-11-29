@@ -233,25 +233,29 @@ if page == "Home":
         </div>
 
         <h1 style="
-            color: white;
-            font-size: 38px;
-            margin: 0;
-            font-weight: 800;
+        color: white;
+        font-size: 42px;
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -1px;
         ">
-            Create. Analyze. Transform.
+        Write Smarter with AI.
         </h1>
-
+        
         <p style="
-            color: #D8E2FF;
-            font-size: 16px;
-            margin-top: 12px;
-            max-width: 650px;
+        color: #D8E2FF;
+        font-size: 16px;
+        margin-top: 12px;
+        max-width: 650px;
+        line-height: 1.7;
         ">
-            Your intelligent writing assistant to generate content,
-            understand sentiment, summarize information and rewrite text.
+        Your Ideas. Powered by Intelligence.
+        Generate content, analyze sentiment, summarize information
+        and rewrite text — all in one intelligent workspace.
         </p>
-    </div>
-    """, unsafe_allow_html=True)
+        
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown("## Explore AI Tools")
     st.markdown(
