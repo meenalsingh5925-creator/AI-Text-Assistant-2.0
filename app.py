@@ -210,7 +210,7 @@ st.sidebar.caption("Powered by Hugging Face Transformers")
 
 # ---------------- HOME PAGE ----------------
 
-if page == "Home":
+    if page == "Home":
 
     # HERO SECTION
     st.markdown("""
@@ -222,6 +222,7 @@ if page == "Home":
         margin-bottom: 30px;
         box-shadow: 0 12px 35px rgba(30,60,150,0.22);
     ">
+
         <div style="
             color: #AFC5FF;
             font-size: 13px;
@@ -254,6 +255,7 @@ if page == "Home":
             Generate content, analyze sentiment, summarize information
             and rewrite text — all in one intelligent workspace.
         </p>
+
     </div>
     """, unsafe_allow_html=True)
 
