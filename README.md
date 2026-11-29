@@ -109,18 +109,39 @@ AI-Text-Assistant-2.0/
 
 ### 📸 Screenshots
 
-The `screenshots/` folder contains visual previews of the application's Home Dashboard and all 10 features.
+### 01. Home
+![Home](screenshot/01%20Home.png)
 
-- `home.png` – Home Dashboard
-- `text-generator.png` – Text Generator
-- `sentiment-analyzer.png` – Sentiment Analyzer
-- `text-summarizer.png` – Text Summarizer
-- `text-rewriter.png` – Text Rewriter
-- `text-statistics.png` – Text Statistics
-- `keyword-extractor.png` – Keyword Extractor
-- `grammar-checker.png` – Grammar Checker
-- `ai-email-writer.png` – AI Email Writer
-- `text-similarity-checker.png` – Text Similar
+### 02. Text Generator
+![Text Generator](screenshot/02%20Text%20Generator.png)
+
+### 03. Sentiment Analyzer
+![Sentiment Analyzer](screenshot/03%20Sentiment%20Analyzer.png)
+
+### 04. Text Summarizer
+![Text Summarizer](screenshot/04%20Text%20Summarizer.png)
+
+### 05. Text Rewriter
+![Text Rewriter](screenshot/05%20Text%20Rewriter.png)
+
+### 06. Text Statistics
+![Text Statistics](screenshot/06%20Text%20Statistics.png)
+
+### 07. Keyword Extractor
+![Keyword Extractor](screenshot/07%20Keyword%20Extractor.png)
+
+### 08. Grammar Checker
+![Grammar Checker](screenshot/08%20Grammar%20Checker.png)
+
+### 09. AI Email Writer
+![AI Email Writer](screenshot/09%20AI%20Email%20Writer.png)
+
+### 10. Text Similarity Checker
+![Text Similarity Checker](screenshot/10%20Text%20Similarity%20Checker.png)
+
+### 11. About Project
+![About Project](screenshot/11%20About%20Project.png)
+
 ## 🎯 Learning Outcomes
 
 Through this project, I gained practical experience in:
