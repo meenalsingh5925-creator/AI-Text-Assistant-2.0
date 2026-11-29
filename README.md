@@ -118,8 +118,8 @@ AI-Text-Assistant-2.0/
 ### Sentiment Analyzer
 ![Sentiment Analyzer](screenshot/Sentiment%20Analyzer.png)
 
-### Text Summarizer
-![Text Summarizer](screenshot/Text%20Summarizer.png)
+### AI Text Summarizer
+![AI Text Summarizer](screenshot/AI%20Text%20Summarizer.png)
 
 ### Text Rewriter
 ![Text Rewriter](screenshot/Text%20Rewriter.png)
