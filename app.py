@@ -371,29 +371,61 @@ if page == "Home":
 
 elif page == "Text Generator":
 
+    # ===== HERO SECTION =====
     st.markdown("""
-    <div class="hero">
-        <h1>✍️ AI Text Generator</h1>
-        <p>Continue your ideas and generate text using GPT-2.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 28px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.18);
+    ">
+        <div style="color:#AFC5FF; font-size:12px;
+                    font-weight:700; letter-spacing:2px;">
+            AI CONTENT GENERATION
+        </div>
+        <h1 style="color:white !important; font-size:36px !important;
+                   margin:12px 0 !important;">
+            ✍️ AI Text Generator
+        </h1>
+        <p style="color:#D8E2FF; font-size:15px; line-height:1.7;">
+            Turn your ideas into meaningful content.
+            Enter a prompt and let GPT-2 continue writing for you.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### Enter your prompt")
+    # ===== INPUT SECTION =====
+    st.markdown("### Your Writing Prompt")
+    st.caption("Give the AI a starting point. Be as descriptive as you like.")
 
     user_text = st.text_area(
         "Your prompt",
         placeholder="Example: Artificial intelligence is changing the world because...",
-        height=180
+        height=180,
+        label_visibility="collapsed"
     )
+
+    st.write("")
+
+    # ===== SETTINGS =====
+    st.markdown("### Generation Settings")
 
     max_tokens = st.slider(
         "Maximum new tokens",
         min_value=20,
         max_value=150,
-        value=50
+        value=50,
+        help="Controls how much additional text GPT-2 generates."
     )
 
-    if st.button("✨ Generate Text", type="primary"):
+    st.caption(f"Maximum output length: {max_tokens} new tokens")
+
+    st.write("")
+
+    # ===== GENERATE BUTTON =====
+    if st.button("✨ Generate Text", type="primary", use_container_width=True):
 
         if not user_text.strip():
             st.warning("Please enter a prompt first.")
@@ -413,17 +445,26 @@ elif page == "Text Generator":
                     )
 
                     result = generated[0]["generated_text"]
-
                     st.session_state.generated_result = result
 
                 except Exception as e:
                     st.error(f"Generation failed: {e}")
 
+    # ===== GENERATED RESULT =====
     if "generated_result" in st.session_state:
-        st.markdown("### Generated Result")
+
+        st.write("")
+        st.markdown("### ✨ Generated Result")
 
         st.markdown(
-            f'<div class="section-card">{st.session_state.generated_result}</div>',
+            f"""
+            <div class="section-card" style="
+                padding:25px;
+                line-height:1.8;
+                white-space:pre-wrap;
+                font-size:15px;
+            ">{st.session_state.generated_result}</div>
+            """,
             unsafe_allow_html=True
         )
 
@@ -431,36 +472,60 @@ elif page == "Text Generator":
             "⬇️ Download Generated Text",
             data=st.session_state.generated_result,
             file_name="generated_text.txt",
-            mime="text/plain"
+            mime="text/plain",
+            use_container_width=True
         )
-
 
 # ---------------- SENTIMENT ANALYZER ----------------
 
 elif page == "Sentiment Analyzer":
 
+    # ===== HERO SECTION =====
     st.markdown("""
-    <div class="hero">
-        <h1>📊 Sentiment Analyzer</h1>
-        <p>Understand the emotional tone of your text using DistilBERT.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 28px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.18);
+    ">
+        <div style="color:#AFC5FF; font-size:12px;
+                    font-weight:700; letter-spacing:2px;">
+            NLP & TEXT ANALYSIS
+        </div>
+        <h1 style="color:white !important; font-size:36px !important;
+                   margin:12px 0 !important;">
+            📊 Sentiment Analyzer
+        </h1>
+        <p style="color:#D8E2FF; font-size:15px; line-height:1.7;">
+            Discover the emotional tone behind your words.
+            Analyze text using the DistilBERT language model.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### Enter text for analysis")
+    # ===== INPUT SECTION =====
+    st.markdown("### Enter Text for Analysis")
+    st.caption("Paste a sentence, review, feedback or paragraph below.")
 
     user_text = st.text_area(
         "Your text",
-        placeholder="Enter a sentence or paragraph to analyze...",
-        height=180
+        placeholder="Example: I really enjoyed this experience. The service was excellent...",
+        height=180,
+        label_visibility="collapsed"
     )
 
-    if st.button("🔍 Analyze Sentiment", type="primary"):
+    st.write("")
+
+    # ===== ANALYZE BUTTON =====
+    if st.button("🔍 Analyze Sentiment", type="primary", use_container_width=True):
 
         if not user_text.strip():
             st.warning("Please enter some text first.")
 
         else:
-            with st.spinner("Analyzing sentiment..."):
+            with st.spinner("DistilBERT is analyzing your text..."):
                 try:
                     _, classifier = load_models()
 
@@ -474,28 +539,47 @@ elif page == "Sentiment Analyzer":
                 except Exception as e:
                     st.error(f"Analysis failed: {e}")
 
+    # ===== RESULTS SECTION =====
     if "sentiment_result" in st.session_state:
+
         result = st.session_state.sentiment_result
 
         label = result["label"]
         score = result["score"]
 
-        st.markdown("### Analysis Result")
+        st.write("")
+        st.markdown("### Analysis Results")
 
-        col1, col2 = st.columns(2)
+        col1, col2 = st.columns(2, gap="large")
 
         with col1:
-            st.metric(
-                "Detected Sentiment",
-                "😊 POSITIVE" if label == "POSITIVE" else "😞 NEGATIVE"
-            )
+            st.markdown("""
+            <div class="section-card" style="padding:22px;">
+                <p style="color:#91A4C5; font-size:12px;
+                          font-weight:700; letter-spacing:1px;">
+                    DETECTED SENTIMENT
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            if label == "POSITIVE":
+                st.success("😊 POSITIVE")
+            else:
+                st.error("😞 NEGATIVE")
 
         with col2:
-            st.metric(
-                "Confidence Score",
-                f"{score * 100:.2f}%"
-            )
+            st.markdown("""
+            <div class="section-card" style="padding:22px;">
+                <p style="color:#91A4C5; font-size:12px;
+                          font-weight:700; letter-spacing:1px;">
+                    CONFIDENCE SCORE
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
 
+            st.metric("Model Confidence", f"{score * 100:.2f}%")
+
+        st.markdown("#### Confidence Level")
         st.progress(score)
 
         if label == "POSITIVE":
@@ -503,33 +587,63 @@ elif page == "Sentiment Analyzer":
         else:
             st.error("The model detected a negative sentiment.")
 
-        st.caption("Note: The model classifies text as positive or negative; it does not detect every emotion.")
+        st.caption(
+            "Note: The model classifies text as positive or negative; "
+            "it does not detect every emotion."
+        )
 
 # ---------------- TEXT SUMMARIZER ----------------
-
+    
 elif page == "Text Summarizer":
-
+    
+    # ===== HERO SECTION =====
     st.markdown("""
-    <div class="hero">
-        <h1>📝 AI Text Summarizer</h1>
-        <p>Turn lengthy paragraphs into concise, meaningful summaries.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 28px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.18);
+    ">
+        <div style="color:#AFC5FF; font-size:12px;
+                    font-weight:700; letter-spacing:2px;">
+            INTELLIGENT SUMMARIZATION
+        </div>
+        <h1 style="color:white !important; font-size:36px !important;
+                   margin:12px 0 !important;">
+            📝 AI Text Summarizer
+        </h1>
+        <p style="color:#D8E2FF; font-size:15px; line-height:1.7;">
+            Turn lengthy information into clear, concise summaries.
+            Save time and focus on what matters.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### Enter your text")
+    # ===== INPUT SECTION =====
+    st.markdown("### Your Original Text")
+    st.caption("Paste an article, study notes, report or paragraph to summarize.")
 
     input_text = st.text_area(
         "Text to summarize",
-        placeholder="Paste an article, notes, or a long paragraph here...",
-        height=250
+        placeholder="Paste your article, notes, or a long paragraph here...",
+        height=250,
+        label_visibility="collapsed"
     )
 
-    if st.button("✨ Summarize Text", type="primary"):
+    word_count = len(input_text.split())
+    st.caption(f"Word count: {word_count}")
+
+    st.write("")
+
+    # ===== SUMMARIZE BUTTON =====
+    if st.button("✨ Summarize Text", type="primary", use_container_width=True):
 
         if not input_text.strip():
             st.warning("Please enter some text first.")
 
-        elif len(input_text.split()) < 30:
+        elif word_count < 30:
             st.warning("Please enter at least 30 words for a meaningful summary.")
 
         else:
@@ -550,11 +664,21 @@ elif page == "Text Summarizer":
                 except Exception as e:
                     st.error(f"Summarization failed: {e}")
 
+    # ===== SUMMARY RESULT =====
     if "summary_result" in st.session_state:
-        st.markdown("### Summary Result")
+
+        st.write("")
+        st.markdown("### ✨ Summary Result")
 
         st.markdown(
-            f'<div class="section-card">{st.session_state.summary_result}</div>',
+            f"""
+            <div class="section-card" style="
+                padding:25px;
+                line-height:1.8;
+                white-space:pre-wrap;
+                font-size:15px;
+            ">{st.session_state.summary_result}</div>
+            """,
             unsafe_allow_html=True
         )
 
@@ -562,36 +686,60 @@ elif page == "Text Summarizer":
             "⬇️ Download Summary",
             data=st.session_state.summary_result,
             file_name="text_summary.txt",
-            mime="text/plain"
+            mime="text/plain",
+            use_container_width=True
         )
-
 
 # ---------------- TEXT REWRITER ----------------
 
 elif page == "Text Rewriter":
 
+    # ===== HERO SECTION =====
     st.markdown("""
-    <div class="hero">
-        <h1>📝 AI Text Rewriter</h1>
-        <p>Rewrite your content with improved wording and clarity.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 28px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.18);
+    ">
+        <div style="color:#AFC5FF; font-size:12px;
+                    font-weight:700; letter-spacing:2px;">
+            AI WRITING ENHANCEMENT
+        </div>
+        <h1 style="color:white !important; font-size:36px !important;
+                   margin:12px 0 !important;">
+            📝 AI Text Rewriter
+        </h1>
+        <p style="color:#D8E2FF; font-size:15px; line-height:1.7;">
+            Improve your writing with clearer wording and better flow.
+            Preserve your original meaning while enhancing your content.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### Enter your text")
+    # ===== INPUT SECTION =====
+    st.markdown("### Your Original Text")
+    st.caption("Enter the sentence or paragraph you want to improve.")
 
     input_text = st.text_area(
         "Text to rewrite",
         placeholder="Enter the paragraph or sentence you want to rewrite...",
-        height=200
+        height=200,
+        label_visibility="collapsed"
     )
 
-    if st.button("✨ Rewrite Text", type="primary"):
+    st.write("")
+
+    # ===== REWRITE BUTTON =====
+    if st.button("✨ Rewrite Text", type="primary", use_container_width=True):
 
         if not input_text.strip():
             st.warning("Please enter some text first.")
 
         else:
-            with st.spinner("AI is rewriting your text..."):
+            with st.spinner("GPT-2 is rewriting your text..."):
                 try:
                     generator, _ = load_models()
 
@@ -621,11 +769,21 @@ elif page == "Text Rewriter":
                 except Exception as e:
                     st.error(f"Rewriting failed: {e}")
 
+    # ===== REWRITTEN RESULT =====
     if "rewritten_result" in st.session_state:
-        st.markdown("### Rewritten Result")
+
+        st.write("")
+        st.markdown("### ✨ Rewritten Result")
 
         st.markdown(
-            f'<div class="section-card">{st.session_state.rewritten_result}</div>',
+            f"""
+            <div class="section-card" style="
+                padding:25px;
+                line-height:1.8;
+                white-space:pre-wrap;
+                font-size:15px;
+            ">{st.session_state.rewritten_result}</div>
+            """,
             unsafe_allow_html=True
         )
 
@@ -633,8 +791,7 @@ elif page == "Text Rewriter":
             "⬇️ Download Rewritten Text",
             data=st.session_state.rewritten_result,
             file_name="rewritten_text.txt",
-            mime="text/plain"
+            mime="text/plain",
+            use_container_width=True
         )
-
-
 
