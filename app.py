@@ -805,9 +805,23 @@ elif page == "Text Rewriter":
 elif page == "Text Statistics":
 
     st.markdown("""
-    <div class="hero">
-        <h1>📊 Text Statistics</h1>
-        <p>Explore the structure and readability of your text.</p>
+    <div style="
+        background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(150,170,255,0.25);
+        margin-bottom: 28px;
+        box-shadow: 0 12px 35px rgba(30,60,150,0.18);
+    ">
+        <div style="color:#AFC5FF; font-size:12px; font-weight:700; letter-spacing:2px;">
+            TEXT ANALYTICS
+        </div>
+        <h1 style="color:white !important; font-size:36px !important; margin:12px 0 !important;">
+            📊 Text Statistics
+        </h1>
+        <p style="color:#D8E2FF; font-size:15px; line-height:1.7;">
+            Explore word counts, readability and detailed text insights.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -857,10 +871,11 @@ elif page == "Text Statistics":
 
 elif page == "Keyword Extractor":
 
-    st.markdown("""
-    <div class="hero">
-        <h1>🔑 Keyword Extractor</h1>
-        <p>Identify important and frequently occurring words in your text.</p>
+     st.markdown("""
+    <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
+        <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">NLP & TEXT ANALYSIS</div>
+        <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">🔑 Keyword Extractor</h1>
+        <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Discover important words and identify recurring themes in your content.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -927,9 +942,10 @@ elif page == "Keyword Extractor":
 elif page == "Grammar Checker":
 
     st.markdown("""
-    <div class="hero">
-        <h1>📝 Grammar Checker</h1>
-        <p>Check common writing mistakes and improve text readability.</p>
+    <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
+        <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">WRITING IMPROVEMENT</div>
+        <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">📝 Grammar Checker</h1>
+        <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Identify common writing mistakes and improve the clarity of your text.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1041,9 +1057,10 @@ elif page == "Grammar Checker":
 elif page == "AI Email Writer":
 
     st.markdown("""
-    <div class="hero">
-        <h1>📧 AI Email Writer</h1>
-        <p>Create clear and professional emails with ease.</p>
+    <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
+        <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">AI COMMUNICATION ASSISTANT</div>
+        <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">📧 AI Email Writer</h1>
+        <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Create polished and professional emails for everyday communication.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1119,9 +1136,10 @@ Your Name"""
 elif page == "Text Similarity Checker":
 
     st.markdown("""
-    <div class="hero">
-        <h1>🔍 Text Similarity Checker</h1>
-        <p>Compare two texts and measure their textual similarity.</p>
+    <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
+        <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">COMPARATIVE TEXT ANALYSIS</div>
+        <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">🔍 Text Similarity Checker</h1>
+        <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Compare two texts and measure their lexical similarity using NLP techniques.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -1199,11 +1217,12 @@ elif page == "Text Similarity Checker":
 
 
 elif page == "About Project":
-
+    
     st.markdown("""
-    <div class="hero">
-        <h1>🤖 About AI Text Assistant</h1>
-        <p>Your intelligent workspace for writing and text analysis.</p>
+    <div style="background:linear-gradient(120deg,#172B55 0%,#244A91 55%,#5142A6 100%);padding:35px;border-radius:20px;border:1px solid rgba(150,170,255,0.25);margin-bottom:28px;box-shadow:0 12px 35px rgba(30,60,150,0.18);">
+        <div style="color:#AFC5FF;font-size:12px;font-weight:700;letter-spacing:2px;">PROJECT OVERVIEW</div>
+        <h1 style="color:white !important;font-size:36px !important;margin:12px 0 !important;">🤖 About AI Text Assistant</h1>
+        <p style="color:#D8E2FF;font-size:15px;line-height:1.7;">Discover the technology, AI models and development behind this intelligent writing workspace.</p>
     </div>
     """, unsafe_allow_html=True)
 
