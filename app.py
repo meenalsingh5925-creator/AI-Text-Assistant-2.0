@@ -198,7 +198,13 @@ page = st.sidebar.radio(
         "Text Generator",
         "Sentiment Analyzer",
         "Text Summarizer",
-        "Text Rewriter"
+        "Text Rewriter",
+        "Text Statistics",
+        "Keyword Extractor",
+        "Grammar Checker",
+        "AI Email Writer",
+        "Text Similarity Checker",
+        "About Project"
     ],
     key="nav_page"
 )
@@ -794,4 +800,453 @@ elif page == "Text Rewriter":
             mime="text/plain",
             use_container_width=True
         )
+
+
+elif page == "Text Statistics":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>📊 Text Statistics</h1>
+        <p>Explore the structure and readability of your text.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    text_input = st.text_area(
+        "Enter your text",
+        placeholder="Paste your text here...",
+        height=220
+    )
+
+    if text_input.strip():
+        import re
+        import math
+
+        words = re.findall(r"\b[\w'-]+\b", text_input)
+        sentences = re.findall(r"[.!?]+(?=\s|$)", text_input)
+        paragraphs = [p for p in text_input.split("\n") if p.strip()]
+
+        word_count = len(words)
+        character_count = len(text_input)
+        characters_without_spaces = len(text_input.replace(" ", "").replace("\n", ""))
+        sentence_count = len(sentences)
+        paragraph_count = len(paragraphs)
+
+        average_word_length = (
+            sum(len(word) for word in words) / word_count
+            if word_count else 0
+        )
+
+        reading_time = math.ceil(word_count / 200)
+
+        st.markdown("### Analysis Overview")
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Words", word_count)
+        c2.metric("Characters", character_count)
+        c3.metric("Sentences", sentence_count)
+
+        c4, c5, c6 = st.columns(3)
+        c4.metric("Paragraphs", paragraph_count)
+        c5.metric("Avg. Word Length", f"{average_word_length:.1f}")
+        c6.metric("Reading Time", f"{reading_time} min")
+
+        st.markdown("### Additional Information")
+        st.write(f"Characters without spaces: **{characters_without_spaces}**")
+        st.write(f"Estimated reading speed: **200 words/minute**")
+
+
+elif page == "Keyword Extractor":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>🔑 Keyword Extractor</h1>
+        <p>Identify important and frequently occurring words in your text.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    import re
+    from collections import Counter
+
+    text_input = st.text_area(
+        "Enter your text",
+        placeholder="Paste an article or paragraph...",
+        height=220
+    )
+
+    top_n = st.slider("Number of keywords", 5, 20, 10)
+
+    if st.button("🔍 Extract Keywords", type="primary", use_container_width=True):
+
+        if not text_input.strip():
+            st.warning("Please enter some text.")
+
+        else:
+            stop_words = {
+                "the", "is", "are", "was", "were", "a", "an", "and",
+                "or", "but", "in", "on", "at", "to", "for", "of",
+                "with", "by", "from", "as", "it", "this", "that",
+                "these", "those", "be", "been", "being", "have",
+                "has", "had", "do", "does", "did", "will", "would",
+                "could", "should", "can", "may", "might", "we",
+                "you", "they", "he", "she", "i", "their", "our",
+                "your", "its", "them", "there", "here", "not"
+            }
+
+            words = re.findall(r"\b[a-zA-Z]{3,}\b", text_input.lower())
+
+            keywords = [
+                word for word in words
+                if word not in stop_words
+            ]
+
+            counts = Counter(keywords).most_common(top_n)
+
+            st.session_state.keyword_result = counts
+
+    if "keyword_result" in st.session_state and st.session_state.keyword_result:
+
+        st.markdown("### Extracted Keywords")
+
+        for word, frequency in st.session_state.keyword_result:
+            st.write(f"**{word.capitalize()}** — {frequency} occurrences")
+            st.progress(frequency / st.session_state.keyword_result[0][1])
+
+        keyword_text = "\n".join(
+            f"{word}: {frequency}"
+            for word, frequency in st.session_state.keyword_result
+        )
+
+        st.download_button(
+            "⬇️ Download Keywords",
+            data=keyword_text,
+            file_name="extracted_keywords.txt",
+            mime="text/plain"
+        )
+
+
+elif page == "Grammar Checker":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>📝 Grammar Checker</h1>
+        <p>Check common writing mistakes and improve text readability.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    import re
+
+    original_text = st.text_area(
+        "Enter text to check",
+        placeholder="Write or paste your text here...",
+        height=220
+    )
+
+    if st.button("✨ Check Writing", type="primary", use_container_width=True):
+
+        if not original_text.strip():
+            st.warning("Please enter some text.")
+
+        else:
+            corrected = original_text
+            suggestions = []
+
+            # Correct common spelling mistakes
+            corrections = {
+                "teh": "the",
+                "recieve": "receive",
+                "seperate": "separate",
+                "definately": "definitely",
+                "occured": "occurred",
+                "untill": "until",
+                "thier": "their",
+                "wich": "which"
+            }
+
+            for wrong, right in corrections.items():
+                pattern = re.compile(r"\b" + wrong + r"\b", re.IGNORECASE)
+
+                if pattern.search(corrected):
+                    corrected = pattern.sub(right, corrected)
+                    suggestions.append(
+                        f"Changed '{wrong}' to '{right}'."
+                    )
+
+            # Correct repeated words
+            repeated = re.findall(
+                r"\b(\w+)\s+\1\b",
+                corrected,
+                re.IGNORECASE
+            )
+
+            if repeated:
+                corrected = re.sub(
+                    r"\b(\w+)\s+\1\b",
+                    r"\1",
+                    corrected,
+                    flags=re.IGNORECASE
+                )
+                suggestions.append("Removed repeated consecutive words.")
+
+            # Remove spaces before punctuation
+            if re.search(r"\s+[,;.!?]", corrected):
+                corrected = re.sub(r"\s+([,;.!?])", r"\1", corrected)
+                suggestions.append("Removed unnecessary spaces before punctuation.")
+
+            # Capitalize the beginning
+            if corrected and corrected[0].islower():
+                corrected = corrected[0].upper() + corrected[1:]
+                suggestions.append("Capitalized the beginning of the text.")
+
+            # Capitalize standalone I
+            if re.search(r"\bi\b", corrected):
+                corrected = re.sub(r"\bi\b", "I", corrected)
+                suggestions.append("Capitalized the pronoun 'I'.")
+
+            st.session_state.grammar_original = original_text
+            st.session_state.grammar_corrected = corrected
+            st.session_state.grammar_suggestions = suggestions
+
+    if "grammar_corrected" in st.session_state:
+
+        st.markdown("### Checked Text")
+
+        st.text_area(
+            "Suggested version",
+            value=st.session_state.grammar_corrected,
+            height=180
+        )
+
+        if st.session_state.grammar_suggestions:
+            st.markdown("### Suggestions")
+
+            for suggestion in st.session_state.grammar_suggestions:
+                st.success(suggestion)
+
+        else:
+            st.success("No supported common mistakes were detected.")
+
+        st.download_button(
+            "⬇️ Download Checked Text",
+            data=st.session_state.grammar_corrected,
+            file_name="checked_text.txt",
+            mime="text/plain"
+        )
+
+        st.caption(
+            "This is a basic rule-based checker. It does not detect "
+            "all grammar, spelling or contextual errors."
+        )
+
+
+elif page == "AI Email Writer":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>📧 AI Email Writer</h1>
+        <p>Create clear and professional emails with ease.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    recipient = st.text_input("Recipient", placeholder="Example: Hiring Manager")
+    purpose = st.text_area(
+        "What is the email about?",
+        placeholder="Describe what you want to communicate...",
+        height=120
+    )
+
+    tone = st.selectbox(
+        "Choose email tone",
+        ["Professional", "Friendly", "Formal", "Polite"]
+    )
+
+    if st.button("✨ Create Email", type="primary", use_container_width=True):
+
+        if not purpose.strip():
+            st.warning("Please describe the purpose of your email.")
+
+        else:
+            greeting = {
+                "Professional": "Dear",
+                "Friendly": "Hello",
+                "Formal": "Respected",
+                "Polite": "Dear"
+            }
+
+            closing = {
+                "Professional": "Best regards,",
+                "Friendly": "Best,",
+                "Formal": "Yours sincerely,",
+                "Polite": "Kind regards,"
+            }
+
+            email = f"""Subject: Regarding {purpose[:55].strip()}
+
+{greeting[tone]} {recipient.strip() or "Sir/Madam"},
+
+I hope you are doing well.
+
+{purpose.strip()}
+
+Thank you for your time and consideration. I look forward to hearing from you.
+
+{closing[tone]}
+Your Name"""
+
+            st.session_state.email_result = email
+
+    if "email_result" in st.session_state:
+
+        st.markdown("### Your Email")
+
+        st.text_area(
+            "Generated Email",
+            value=st.session_state.email_result,
+            height=300
+        )
+
+        st.download_button(
+            "⬇️ Download Email",
+            data=st.session_state.email_result,
+            file_name="professional_email.txt",
+            mime="text/plain"
+        )
+
+        st.caption(
+            "This version uses a structured email template, not an AI language model."
+        )
+
+
+elif page == "Text Similarity Checker":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>🔍 Text Similarity Checker</h1>
+        <p>Compare two texts and measure their textual similarity.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    from difflib import SequenceMatcher
+    import re
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        text1 = st.text_area(
+            "First Text",
+            placeholder="Enter the first text...",
+            height=220
+        )
+
+    with col2:
+        text2 = st.text_area(
+            "Second Text",
+            placeholder="Enter the second text...",
+            height=220
+        )
+
+    if st.button("📊 Compare Texts", type="primary", use_container_width=True):
+
+        if not text1.strip() or not text2.strip():
+            st.warning("Please enter both texts.")
+
+        else:
+            sequence_score = SequenceMatcher(
+                None,
+                text1.lower(),
+                text2.lower()
+            ).ratio()
+
+            words1 = set(re.findall(r"\b\w+\b", text1.lower()))
+            words2 = set(re.findall(r"\b\w+\b", text2.lower()))
+
+            union = words1 | words2
+            intersection = words1 & words2
+
+            jaccard_score = (
+                len(intersection) / len(union)
+                if union else 0
+            )
+
+            st.session_state.similarity_result = {
+                "sequence": sequence_score,
+                "jaccard": jaccard_score
+            }
+
+    if "similarity_result" in st.session_state:
+
+        result = st.session_state.similarity_result
+
+        st.markdown("### Similarity Results")
+
+        c1, c2 = st.columns(2)
+
+        c1.metric(
+            "Sequence Similarity",
+            f"{result['sequence'] * 100:.2f}%"
+        )
+
+        c2.metric(
+            "Word Similarity (Jaccard)",
+            f"{result['jaccard'] * 100:.2f}%"
+        )
+
+        st.progress(result["sequence"])
+
+        st.caption(
+            "These scores measure surface-level textual similarity, "
+            "not semantic meaning or plagiarism."
+        )
+
+
+elif page == "About Project":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>🤖 About AI Text Assistant</h1>
+        <p>Your intelligent workspace for writing and text analysis.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Project Overview")
+
+    st.write("""
+    AI Text Assistant is a multi-tool application designed to help
+    users generate, analyze, summarize and improve written content.
+
+    It combines natural language processing, machine learning
+    and Python-based text processing in one interactive workspace.
+    """)
+
+    st.markdown("### AI Models")
+
+    st.markdown("""
+    - **GPT-2:** Text generation and experimental text rewriting.
+    - **DistilBERT:** Sentiment classification.
+    - **DistilBART:** Text summarization.
+    """)
+
+    st.markdown("### Technologies Used")
+
+    st.markdown("""
+    - Python
+    - Streamlit
+    - Hugging Face Transformers
+    - PyTorch
+    - Natural Language Processing
+    - Regular Expressions and Python text processing
+    """)
+
+    st.markdown("### Project Links")
+
+    st.markdown(
+        "[GitHub Repository](https://github.com/meenalsingh5925-creator/AI-Text-Assistant)"
+    )
+
+    st.markdown(
+        "[Live Application](https://ai-text-assistant-20-lnunxqwzkjnxegng9gywsr.streamlit.app/)"
+    )
+
+    st.markdown("---")
+
+    st.caption("AI Text Assistant | Built with Python, Streamlit and Hugging Face")
 
