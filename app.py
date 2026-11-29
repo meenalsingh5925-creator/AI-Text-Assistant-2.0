@@ -155,7 +155,7 @@ if page == "Home":
 
     st.subheader("Explore Your AI Tools")
 
-    col1, col2 = st.columns(2)
+    col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("""
@@ -173,7 +173,7 @@ if page == "Home":
             args=("Text Generator",)
         ):
             pass
-    
+
     with col2:
         st.markdown("""
         <div class="section-card">
@@ -191,21 +191,22 @@ if page == "Home":
         ):
             pass
 
-   with col3:
-       st.markdown("""
-       <div class="section-card">
-       <h3>📝 AI Text Rewriter</h3>
-       <p>Rewrite your text with improved clarity, flow and wording.</p>
-       </div>
-       """, unsafe_allow_html=True)
-       
-       if st.button(
-           "Open Text Rewriter",
-           use_container_width=True,
-           on_click=navigate_to,
-           args=("Text Rewriter",)
-       ):
-           pass
+    with col3:
+        st.markdown("""
+        <div class="section-card">
+            <h3>📝 AI Text Rewriter</h3>
+            <p>Rewrite your text with improved clarity,
+            flow and wording.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        if st.button(
+            "Open Text Rewriter",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Text Rewriter",)
+        ):
+            pass
 
     st.subheader("Technologies Used")
 
@@ -214,7 +215,6 @@ if page == "Home":
     tech1.metric("Language", "Python")
     tech2.metric("AI Framework", "Transformers")
     tech3.metric("Models", "GPT-2 + DistilBERT")
-
 
 # ---------------- TEXT GENERATOR ----------------
 
