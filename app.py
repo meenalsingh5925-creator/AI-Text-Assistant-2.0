@@ -148,64 +148,65 @@ if page == "Home":
     st.markdown("""
     <div class="hero">
         <h1>Welcome to AI Text Assistant 🤖</h1>
-        <p>Your intelligent writing companion for generating
-        text and understanding sentiment.</p>
+        <p>Your intelligent writing companion for generating,
+        analyzing, summarizing and rewriting text.</p>
     </div>
     """, unsafe_allow_html=True)
 
     st.subheader("Explore Your AI Tools")
 
-    col1, col2, col3 = st.columns(3)
+    # First row
+    col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("""
         <div class="section-card">
             <h3>✍️ AI Text Generator</h3>
-            <p>Generate and continue text using GPT-2.
-            Turn your ideas into written content.</p>
+            <p>Generate and continue text using GPT-2.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-            "Open Text Generator",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Text Generator",)
-        ):
+        if st.button("Open Text Generator", use_container_width=True,
+                     on_click=navigate_to, args=("Text Generator",)):
             pass
 
     with col2:
         st.markdown("""
         <div class="section-card">
             <h3>📊 Sentiment Analyzer</h3>
-            <p>Analyze written text and identify whether
-            its sentiment is positive or negative.</p>
+            <p>Analyze text and identify positive or negative sentiment.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-            "Open Sentiment Analyzer",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Sentiment Analyzer",)
-        ):
+        if st.button("Open Sentiment Analyzer", use_container_width=True,
+                     on_click=navigate_to, args=("Sentiment Analyzer",)):
             pass
+
+    # Second row
+    col3, col4 = st.columns(2)
 
     with col3:
         st.markdown("""
         <div class="section-card">
-            <h3>📝 AI Text Rewriter</h3>
-            <p>Rewrite your text with improved clarity,
-            flow and wording.</p>
+            <h3>📝 AI Text Summarizer</h3>
+            <p>Convert lengthy paragraphs into concise summaries.</p>
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-            "Open Text Rewriter",
-            use_container_width=True,
-            on_click=navigate_to,
-            args=("Text Rewriter",)
-        ):
+        if st.button("Open Text Summarizer", use_container_width=True,
+                     on_click=navigate_to, args=("Text Summarizer",)):
+            pass
+
+    with col4:
+        st.markdown("""
+        <div class="section-card">
+            <h3>✨ AI Text Rewriter</h3>
+            <p>Rewrite content with improved clarity and wording.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        if st.button("Open Text Rewriter", use_container_width=True,
+                     on_click=navigate_to, args=("Text Rewriter",)):
             pass
 
     st.subheader("Technologies Used")
@@ -214,7 +215,7 @@ if page == "Home":
 
     tech1.metric("Language", "Python")
     tech2.metric("AI Framework", "Transformers")
-    tech3.metric("Models", "GPT-2 + DistilBERT")
+    tech3.metric("AI Models", "GPT-2 + DistilBERT + DistilBART")
 
 # ---------------- TEXT GENERATOR ----------------
 
