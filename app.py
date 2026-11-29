@@ -803,7 +803,7 @@ elif page == "Text Rewriter":
 
 
 elif page == "Text Statistics":
-    
+
     st.markdown("""
     <div style="
         background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
@@ -828,45 +828,65 @@ elif page == "Text Statistics":
     text_input = st.text_area(
         "Enter your text",
         placeholder="Paste your text here...",
-        height=220
+        height=220,
+        key="statistics_input"
     )
 
-    if text_input.strip():
-        import re
-        import math
+    if st.button(
+        "📊 Analyze Text",
+        type="primary",
+        use_container_width=True
+    ):
 
-        words = re.findall(r"\b[\w'-]+\b", text_input)
-        sentences = re.findall(r"[.!?]+(?=\s|$)", text_input)
-        paragraphs = [p for p in text_input.split("\n") if p.strip()]
+        if not text_input.strip():
+            st.warning("Please enter some text before analyzing.")
 
-        word_count = len(words)
-        character_count = len(text_input)
-        characters_without_spaces = len(text_input.replace(" ", "").replace("\n", ""))
-        sentence_count = len(sentences)
-        paragraph_count = len(paragraphs)
+        else:
+            import re
+            import math
 
-        average_word_length = (
-            sum(len(word) for word in words) / word_count
-            if word_count else 0
-        )
+            words = re.findall(r"\b[\w'-]+\b", text_input)
+            sentences = re.findall(r"[.!?]+(?=\s|$)", text_input)
+            paragraphs = [p for p in text_input.split("\n") if p.strip()]
 
-        reading_time = math.ceil(word_count / 200)
+            word_count = len(words)
+            character_count = len(text_input)
+            characters_without_spaces = len(
+                re.sub(r"\s", "", text_input)
+            )
+            sentence_count = len(sentences)
+            paragraph_count = len(paragraphs)
 
-        st.markdown("### Analysis Overview")
+            average_word_length = (
+                sum(len(word) for word in words) / word_count
+                if word_count else 0
+            )
 
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Words", word_count)
-        c2.metric("Characters", character_count)
-        c3.metric("Sentences", sentence_count)
+            reading_time = max(1, math.ceil(word_count / 200))
 
-        c4, c5, c6 = st.columns(3)
-        c4.metric("Paragraphs", paragraph_count)
-        c5.metric("Avg. Word Length", f"{average_word_length:.1f}")
-        c6.metric("Reading Time", f"{reading_time} min")
+            st.markdown("### 📈 Analysis Overview")
 
-        st.markdown("### Additional Information")
-        st.write(f"Characters without spaces: **{characters_without_spaces}**")
-        st.write(f"Estimated reading speed: **200 words/minute**")
+            c1, c2, c3 = st.columns(3)
+
+            c1.metric("Words", word_count)
+            c2.metric("Characters", character_count)
+            c3.metric("Sentences", sentence_count)
+
+            c4, c5, c6 = st.columns(3)
+
+            c4.metric("Paragraphs", paragraph_count)
+            c5.metric("Avg. Word Length", f"{average_word_length:.1f}")
+            c6.metric("Reading Time", f"{reading_time} min")
+
+            st.markdown("---")
+            st.markdown("### 📝 Additional Information")
+
+            st.write(
+                f"Characters without spaces: **{characters_without_spaces}**"
+            )
+            st.write(
+                "Estimated reading speed: **200 words/minute**"
+            )
 
 
 elif page == "Keyword Extractor":
