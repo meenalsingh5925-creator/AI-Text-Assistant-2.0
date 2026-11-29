@@ -113,13 +113,18 @@ def load_models():
 
 # ---------------- SIDEBAR ----------------
 
+# ---------------- SIDEBAR ----------------
+
+def navigate_to(page_name):
+    st.session_state.nav_page = page_name
+
 st.sidebar.markdown("# 🤖 AI Assistant")
 st.sidebar.caption("Your intelligent writing workspace")
 
 st.sidebar.divider()
 
-if "page" not in st.session_state:
-    st.session_state.page = "Home"
+if "nav_page" not in st.session_state:
+    st.session_state.nav_page = "Home"
 
 page = st.sidebar.radio(
     "NAVIGATION",
@@ -129,8 +134,11 @@ page = st.sidebar.radio(
         "Sentiment Analyzer",
         "Text Summarizer"
     ],
-    key="page"
+    key="nav_page"
 )
+
+st.sidebar.divider()
+st.sidebar.caption("Powered by Hugging Face Transformers")
 
 # ---------------- HOME PAGE ----------------
 
@@ -157,10 +165,14 @@ if page == "Home":
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Text Generator", use_container_width=True):
-            st.session_state.page = "Text Generator"
-            st.rerun()
-
+        if st.button(
+            "Open Text Generator",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Text Generator",)
+        ):
+            pass
+    
     with col2:
         st.markdown("""
         <div class="section-card">
@@ -170,9 +182,13 @@ if page == "Home":
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button("Open Sentiment Analyzer", use_container_width=True):
-            st.session_state.page = "Sentiment Analyzer"
-            st.rerun()
+        if st.button(
+            "Open Sentiment Analyzer",
+            use_container_width=True,
+            on_click=navigate_to,
+            args=("Sentiment Analyzer",)
+        ):
+            pass
 
     st.subheader("Technologies Used")
 
