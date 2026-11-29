@@ -103,8 +103,13 @@ def load_models():
         device=device
     )
 
-    return generator, classifier
+    summarizer = pipeline(
+        "summarization",
+        model="sshleifer/distilbart-cnn-12-6",
+        device=device
+    )
 
+    return generator, classifier, summarizer
 
 # ---------------- SIDEBAR ----------------
 
@@ -118,7 +123,8 @@ page = st.sidebar.radio(
     [
         "Home",
         "Text Generator",
-        "Sentiment Analyzer"
+        "Sentiment Analyzer",
+        "Text Summarizer"
     ]
 )
 
@@ -211,7 +217,7 @@ elif page == "Text Generator":
         else:
             with st.spinner("GPT-2 is generating your text..."):
                 try:
-                    generator, _ = load_models()
+                    generator, _, _ = load_models()
 
                     generated = generator(
                         user_text,
@@ -272,7 +278,7 @@ elif page == "Sentiment Analyzer":
         else:
             with st.spinner("Analyzing sentiment..."):
                 try:
-                    _, classifier = load_models()
+                    _, classifier, _ = load_models()
 
                     sentiment = classifier(user_text)[0]
 
@@ -315,4 +321,64 @@ elif page == "Sentiment Analyzer":
 
         st.caption("Note: The model classifies text as positive or negative; it does not detect every emotion.")
 
+
+# ---------------- TEXT SUMMARIZER ----------------
+
+elif page == "Text Summarizer":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>📝 AI Text Summarizer</h1>
+        <p>Turn lengthy paragraphs into concise, meaningful summaries.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("### Enter your text")
+
+    input_text = st.text_area(
+        "Text to summarize",
+        placeholder="Paste an article, notes, or a long paragraph here...",
+        height=250
+    )
+
+    if st.button("✨ Summarize Text", type="primary"):
+
+        if not input_text.strip():
+            st.warning("Please enter some text first.")
+
+        elif len(input_text.split()) < 30:
+            st.warning("Please enter at least 30 words for a meaningful summary.")
+
+        else:
+            with st.spinner("AI is summarizing your text..."):
+                try:
+                    _, _, summarizer = load_models()
+
+                    summary = summarizer(
+                        input_text,
+                        max_length=130,
+                        min_length=30,
+                        do_sample=False,
+                        truncation=True
+                    )
+
+                    st.session_state.summary_result = summary[0]["summary_text"]
+
+                except Exception as e:
+                    st.error(f"Summarization failed: {e}")
+
+    if "summary_result" in st.session_state:
+        st.markdown("### Summary Result")
+
+        st.markdown(
+            f'<div class="section-card">{st.session_state.summary_result}</div>',
+            unsafe_allow_html=True
+        )
+
+        st.download_button(
+            "⬇️ Download Summary",
+            data=st.session_state.summary_result,
+            file_name="text_summary.txt",
+            mime="text/plain"
+        )
 
