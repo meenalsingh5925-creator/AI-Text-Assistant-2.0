@@ -220,7 +220,6 @@ if page == "Home":
         margin-bottom: 30px;
         box-shadow: 0 12px 35px rgba(30,60,150,0.22);
     ">
-
         <div style="
             color: #AFC5FF;
             font-size: 13px;
@@ -253,50 +252,30 @@ if page == "Home":
             Generate content, analyze sentiment, summarize information
             and rewrite text — all in one intelligent workspace.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
-   # ===== SECTION HEADING =====
+    # ===== SECTION HEADING =====
+    st.markdown("## Explore AI Tools")
+
     st.markdown("""
-    <div style="margin-bottom: 22px;">
-        <h2 style="
-            color: #F4F7FF;
-            font-size: 26px;
-            font-weight: 750;
-            margin-bottom: 5px;
-        ">
-            Explore AI Tools
-        </h2>
-        <p style="
-            color: #91A4C5;
-            font-size: 14px;
-        ">
-            Everything you need to create and transform text with AI.
-        </p>
-    </div>
+    <p style="color:#91A4C5; font-size:14px;">
+        Everything you need to create and transform text with AI.
+    </p>
     """, unsafe_allow_html=True)
+
+    st.write("")
 
     # ===== FIRST ROW =====
     col1, col2 = st.columns(2, gap="large")
 
     with col1:
-
         st.markdown("""
         <div class="ai-card">
             <div style="font-size:32px; margin-bottom:14px;">✍️</div>
             <h3>AI Text Generator</h3>
-            <p>
-                Turn your ideas into engaging content.
-                Generate creative paragraphs, stories and text
-                using AI-powered language generation.
-            </p>
-            <div style="
-                color:#83A7FF;
-                font-size:12px;
-                font-weight:600;
-                margin-top:18px;
-            ">
+            <p>Create engaging content, creative ideas and paragraphs using AI-powered text generation.</p>
+            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
                 AI CONTENT GENERATION
             </div>
         </div>
@@ -311,22 +290,12 @@ if page == "Home":
         )
 
     with col2:
-
         st.markdown("""
         <div class="ai-card">
             <div style="font-size:32px; margin-bottom:14px;">🧠</div>
             <h3>Sentiment Analyzer</h3>
-            <p>
-                Understand the emotions behind your text.
-                Identify positive and negative sentiment
-                through AI-powered text classification.
-            </p>
-            <div style="
-                color:#83A7FF;
-                font-size:12px;
-                font-weight:600;
-                margin-top:18px;
-            ">
+            <p>Discover whether your text expresses positive or negative sentiment using AI.</p>
+            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
                 NLP & TEXT ANALYSIS
             </div>
         </div>
@@ -340,28 +309,18 @@ if page == "Home":
             args=("Sentiment Analyzer",)
         )
 
-    # ===== SECOND ROW =====
     st.write("")
 
+    # ===== SECOND ROW =====
     col3, col4 = st.columns(2, gap="large")
 
     with col3:
-
         st.markdown("""
         <div class="ai-card">
             <div style="font-size:32px; margin-bottom:14px;">📄</div>
             <h3>AI Text Summarizer</h3>
-            <p>
-                Simplify lengthy information into concise
-                and meaningful summaries while preserving
-                the important points.
-            </p>
-            <div style="
-                color:#83A7FF;
-                font-size:12px;
-                font-weight:600;
-                margin-top:18px;
-            ">
+            <p>Convert lengthy information into concise, meaningful and easy-to-read summaries.</p>
+            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
                 INTELLIGENT SUMMARIZATION
             </div>
         </div>
@@ -376,22 +335,12 @@ if page == "Home":
         )
 
     with col4:
-
         st.markdown("""
         <div class="ai-card">
             <div style="font-size:32px; margin-bottom:14px;">✨</div>
             <h3>AI Text Rewriter</h3>
-            <p>
-                Improve your writing with clearer wording,
-                better readability and alternative expressions
-                while retaining the original meaning.
-            </p>
-            <div style="
-                color:#83A7FF;
-                font-size:12px;
-                font-weight:600;
-                margin-top:18px;
-            ">
+            <p>Improve your writing with clearer wording while preserving its original meaning.</p>
+            <div style="color:#83A7FF; font-size:12px; font-weight:600; margin-top:18px;">
                 AI WRITING ENHANCEMENT
             </div>
         </div>
@@ -410,22 +359,11 @@ if page == "Home":
     st.markdown("---")
 
     st.markdown("""
-    <div style="
-        text-align:center;
-        padding:20px 0 5px 0;
-    ">
-        <p style="
-            color:#8192B1;
-            font-size:12px;
-            font-weight:600;
-            letter-spacing:1px;
-        ">
+    <div style="text-align:center; padding:20px 0 5px 0;">
+        <p style="color:#8192B1; font-size:12px; font-weight:600; letter-spacing:1px;">
             POWERED BY PYTHON · STREAMLIT · HUGGING FACE
         </p>
-        <p style="
-            color:#647797;
-            font-size:12px;
-        ">
+        <p style="color:#647797; font-size:12px;">
             AI Text Assistant | Your Intelligent Writing Workspace
         </p>
     </div>
