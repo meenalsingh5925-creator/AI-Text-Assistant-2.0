@@ -180,8 +180,6 @@ def load_models():
 
 # ---------------- SIDEBAR ----------------
 
-# ---------------- SIDEBAR ----------------
-
 def navigate_to(page_name):
     st.session_state.nav_page = page_name
 
@@ -211,8 +209,8 @@ st.sidebar.caption("Powered by Hugging Face Transformers")
 # ---------------- HOME PAGE ----------------
 
 if page == "Home":
-    
-    # HERO SECTION
+
+    # ===== HERO SECTION =====
     st.markdown("""
     <div style="
         background: linear-gradient(120deg, #172B55 0%, #244A91 55%, #5142A6 100%);
@@ -259,24 +257,50 @@ if page == "Home":
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("## Explore AI Tools")
-    st.markdown(
-        "<p style='color:#91A4C5;'>Choose a tool to get started with your AI workspace.</p>",
-        unsafe_allow_html=True
-    )
 
-    st.write("")
+    # ===== SECTION HEADING =====
+    st.markdown("""
+    <div style="margin-bottom: 22px;">
+        <h2 style="
+            color: #F4F7FF;
+            font-size: 26px;
+            font-weight: 750;
+            margin-bottom: 5px;
+        ">
+            Explore AI Tools
+        </h2>
+        <p style="
+            color: #91A4C5;
+            font-size: 14px;
+        ">
+            Everything you need to create and transform text with AI.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    # FIRST ROW
-    col1, col2 = st.columns(2)
+
+    # ===== FIRST ROW =====
+    col1, col2 = st.columns(2, gap="large")
 
     with col1:
+
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:30px;">✍️</div>
+            <div style="font-size:32px; margin-bottom:14px;">✍️</div>
             <h3>AI Text Generator</h3>
-            <p>Create creative content, ideas and paragraphs
-            using AI-powered text generation.</p>
+            <p>
+                Turn your ideas into engaging content.
+                Generate creative paragraphs, stories and text
+                using AI-powered language generation.
+            </p>
+            <div style="
+                color:#83A7FF;
+                font-size:12px;
+                font-weight:600;
+                margin-top:18px;
+            ">
+                AI CONTENT GENERATION
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -289,12 +313,24 @@ if page == "Home":
         )
 
     with col2:
+
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:30px;">🧠</div>
+            <div style="font-size:32px; margin-bottom:14px;">🧠</div>
             <h3>Sentiment Analyzer</h3>
-            <p>Discover whether your text expresses
-            positive or negative sentiment.</p>
+            <p>
+                Understand the emotions behind your text.
+                Identify positive and negative sentiment
+                through AI-powered text classification.
+            </p>
+            <div style="
+                color:#83A7FF;
+                font-size:12px;
+                font-weight:600;
+                margin-top:18px;
+            ">
+                NLP & TEXT ANALYSIS
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -306,18 +342,31 @@ if page == "Home":
             args=("Sentiment Analyzer",)
         )
 
+
+    # ===== SECOND ROW =====
     st.write("")
 
-    # SECOND ROW
-    col3, col4 = st.columns(2)
+    col3, col4 = st.columns(2, gap="large")
 
     with col3:
+
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:30px;">📄</div>
+            <div style="font-size:32px; margin-bottom:14px;">📄</div>
             <h3>AI Text Summarizer</h3>
-            <p>Convert lengthy text into concise,
-            meaningful and easy-to-read summaries.</p>
+            <p>
+                Simplify lengthy information into concise
+                and meaningful summaries while preserving
+                the important points.
+            </p>
+            <div style="
+                color:#83A7FF;
+                font-size:12px;
+                font-weight:600;
+                margin-top:18px;
+            ">
+                INTELLIGENT SUMMARIZATION
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -330,12 +379,24 @@ if page == "Home":
         )
 
     with col4:
+
         st.markdown("""
         <div class="ai-card">
-            <div style="font-size:30px;">✨</div>
+            <div style="font-size:32px; margin-bottom:14px;">✨</div>
             <h3>AI Text Rewriter</h3>
-            <p>Rewrite your content with clearer wording
-            while preserving its original meaning.</p>
+            <p>
+                Improve your writing with clearer wording,
+                better readability and alternative expressions
+                while retaining the original meaning.
+            </p>
+            <div style="
+                color:#83A7FF;
+                font-size:12px;
+                font-weight:600;
+                margin-top:18px;
+            ">
+                AI WRITING ENHANCEMENT
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -347,16 +408,29 @@ if page == "Home":
             args=("Text Rewriter",)
         )
 
+
+    # ===== FOOTER =====
     st.write("")
     st.markdown("---")
 
     st.markdown("""
-    <div style="text-align:center; padding:15px 0 5px 0;">
-        <p style="color:#8192B1; font-size:13px;">
-            POWERED BY PYTHON · STREAMLIT · HUGGING FACE TRANSFORMERS
+    <div style="
+        text-align:center;
+        padding:20px 0 5px 0;
+    ">
+        <p style="
+            color:#8192B1;
+            font-size:12px;
+            font-weight:600;
+            letter-spacing:1px;
+        ">
+            POWERED BY PYTHON · STREAMLIT · HUGGING FACE
         </p>
-        <p style="color:#647797; font-size:12px;">
-            AI Text Assistant | Your intelligent writing workspace
+        <p style="
+            color:#647797;
+            font-size:12px;
+        ">
+            AI Text Assistant | Your Intelligent Writing Workspace
         </p>
     </div>
     """, unsafe_allow_html=True)
